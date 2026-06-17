@@ -1,0 +1,28 @@
+type Item {
+    id: ID
+    name: String
+    stock: Int
+}
+
+type PurchaseResponse {
+    success: Boolean
+    remaining: Int
+    message: String
+}
+
+type Query {
+    items: [Item]
+    item(id: ID!): Item
+}
+
+type Mutation {
+    purchase(
+        itemId: ID!,
+        quantity: Int!
+    ): PurchaseResponse
+
+    cancel(
+        itemId: ID!,
+        quantity: Int!
+    ): PurchaseResponse
+}

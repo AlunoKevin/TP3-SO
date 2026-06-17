@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package inventory;
+
+option java_multiple_files = true;
+option java_package = "com.tp.inventory.grpc";
+option java_outer_classname = "InventoryProto";
+
+message Empty {
+}
+
+message ItemRequest {
+  int64 id = 1;
+}
+
+message ItemReply {
+  int64 id = 1;
+  string name = 2;
+  int32 stock = 3;
+}
+
+message ItemList {
+  repeated ItemReply items = 1;
+}
+
+message PurchaseRequest {
+  int64 itemId = 1;
+  int32 quantity = 2;
+}
+
+message PurchaseReply {
+  bool success = 1;
+  int32 remaining = 2;
+  string message = 3;
+}
+
+service InventoryService {
+
+  rpc ListItems(Empty)
+      returns (ItemList);
+
+  rpc GetItem(ItemRequest)
+      returns (ItemReply);
+
+  rpc Purchase(PurchaseRequest)
+      returns (PurchaseReply);
+
+  rpc Cancel(PurchaseRequest)
+      returns (PurchaseReply);
+}
